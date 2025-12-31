@@ -1,0 +1,34 @@
+layout {
+    // 🎯 ESTA ES LA LÍNEA MÁGICA:
+    // Define el "Current Working Directory" (Donde vive el proyecto)
+    cwd "/home/ricardo/Proyectos/Sentinel"
+
+    pane split_direction="vertical" {
+        // Panel Izquierdo: Editor
+        pane size="60%" {
+            command "nvim"
+            args "src/main.py" 
+            focus true
+            name "📝 Editor (Main)"
+        }
+        
+        // Panel Derecho
+        pane split_direction="horizontal" {
+            // Arriba: GUI (Ahora sí encontrará el archivo src/gui.py)
+            pane {
+                name "🖥️ Ejecución GUI"
+                command "uv"
+                args "run" "python" "src/gui.py"
+            }
+            // Abajo: Terminal para comandos
+            pane {
+                name "⚙️ Terminal Comandos"
+            }
+        }
+    }
+    
+    // Barra inferior
+    pane size=1 borderless=true {
+        plugin location="zellij:compact-bar"
+    }
+}
